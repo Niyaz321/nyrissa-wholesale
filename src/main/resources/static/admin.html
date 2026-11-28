@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Studio | NYRISSA Wholesale</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F6F4F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1C1917;
+        }
+        .brand-font { font-family: 'Playfair Display', serif; }
+        .stat-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid #EAE4DC;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .panel-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            border: 1px solid #EAE4DC;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+        }
+        .btn-espresso {
+            background-color: #1C1917;
+            color: #FFFFFF;
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 600;
+        }
+        .btn-espresso:hover {
+            background-color: #B8860B;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar bg-white border-bottom px-4 py-3 sticky-top">
+    <a class="navbar-brand brand-font fw-bold fs-4 text-dark" href="index.html">
+        <i class="bi bi-handbag-fill me-2" style="color: #B8860B;"></i>NYRISSA STUDIO
+    </a>
+    <div class="d-flex gap-2">
+        <a href="index.html" class="btn btn-outline-dark btn-sm rounded-pill px-3"><i class="bi bi-eye me-1"></i>Live Showroom</a>
+        <button class="btn btn-danger btn-sm rounded-pill px-3" onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <!-- Summary Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card d-flex align-items-center justify-content-between">
+                <div>
+                    <small class="text-muted text-uppercase fw-semibold">Total Catalogue Bags</small>
+                    <h2 class="fw-bold mb-0 mt-1" id="statTotalProducts">0</h2>
+                </div>
+                <i class="bi bi-bag-check fs-1" style="color: #B8860B;"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card d-flex align-items-center justify-content-between">
+                <div>
+                    <small class="text-muted text-uppercase fw-semibold">Prices Shown Publicly</small>
+                    <h2 class="fw-bold mb-0 mt-1" id="statShownPrices">0</h2>
+                </div>
+                <i class="bi bi-tag fs-1 text-success"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card d-flex align-items-center justify-content-between">
+                <div>
+                    <small class="text-muted text-uppercase fw-semibold">Buyer Email Inquiries</small>
+                    <h2 class="fw-bold mb-0 mt-1" id="statTotalInquiries">0</h2>
+                </div>
+                <i class="bi bi-envelope-check fs-1 text-primary"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Upload Product Form -->
+        <div class="col-lg-4">
+            <div class="panel-card p-4">
+                <h5 class="brand-font fw-bold mb-3"><i class="bi bi-plus-circle me-2" style="color: #B8860B;"></i>Add New Design</h5>
+                <form onsubmit="addProduct(event)">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Bag Title</label>
+                        <input type="text" id="pName" class="form-control" placeholder="e.g., Quilted Tote Bag" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Category</label>
+                        <select id="pCategory" class="form-select">
+                            <option>Handbag</option>
+                            <option>Sling Bag</option>
+                            <option>Clutch</option>
+                            <option>Wallet</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Description (Optional)</label>
+                        <textarea id="pDesc" class="form-control" rows="2" placeholder="Material, compartments, colors..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Wholesale Price ₹ (Optional)</label>
+                        <input type="number" id="pPrice" class="form-control" placeholder="Leave blank if hidden">
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="pShowPrice">
+                        <label class="form-check-label small fw-semibold">Show Price on Website</label>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold">Product Photo</label>
+                        <input type="file" id="pImage" class="form-control" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn btn-espresso w-100">Publish to Catalogue</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tables Column -->
+        <div class="col-lg-8">
+            <!-- Product Inventory Table -->
+            <div class="panel-card mb-4">
+                <div class="p-3 border-bottom bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="brand-font fw-bold mb-0">Catalogue Inventory</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light small text-uppercase">
+                        <tr>
+                            <th>Product</th>
+                            <th>Wholesale Rate</th>
+                            <th>Price Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="adminProductTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customer Inquiries Table -->
+            <div class="panel-card">
+                <div class="p-3 border-bottom bg-white">
+                    <h5 class="brand-font fw-bold mb-0">Recent Buyer Inquiries</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light small text-uppercase">
+                        <tr>
+                            <th>Buyer Details</th>
+                            <th>Product</th>
+                            <th>Requirement</th>
+                        </tr>
+                        </thead>
+                        <tbody id="inquiryTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const user = JSON.parse(localStorage.getItem("nyrissa_user"));
+    if (!user || user.role !== "ADMIN") {
+        alert("Access Denied! Admin only.");
+        window.location.href = "login.html";
+    }
+
+    function logout() {
+        localStorage.removeItem("nyrissa_user");
+        window.location.href = "login.html";
+    }
+
+    async function addProduct(e) {
+        e.preventDefault();
+        const formData = new FormData();
+        formData.append("name", document.getElementById("pName").value);
+        formData.append("category", document.getElementById("pCategory").value);
+        formData.append("description", document.getElementById("pDesc").value);
+        if (document.getElementById("pPrice").value) {
+            formData.append("wholesalePrice", document.getElementById("pPrice").value);
+        }
+        formData.append("showPrice", document.getElementById("pShowPrice").checked);
+        formData.append("image", document.getElementById("pImage").files[0]);
+
+        const res = await fetch("/api/products/add", { method: "POST", body: formData });
+        if (res.ok) {
+            e.target.reset();
+            loadAdminData();
+        } else {
+            alert("Failed to upload product");
+        }
+    }
+
+    async function togglePrice(id) {
+        await fetch(`/api/products/${id}/toggle-price`, { method: "PUT" });
+        loadAdminData();
+    }
+
+    async function deleteProduct(id) {
+        if (confirm("Remove this design from catalogue?")) {
+            await fetch(`/api/products/${id}`, { method: "DELETE" });
+            loadAdminData();
+        }
+    }
+
+    async function loadAdminData() {
+        const pRes = await fetch("/api/products/all");
+        const products = await pRes.json();
+
+        document.getElementById("statTotalProducts").innerText = products.length;
+        document.getElementById("statShownPrices").innerText = products.filter(p => p.showPrice).length;
+
+        const pTable = document.getElementById("adminProductTable");
+        pTable.innerHTML = "";
+        products.forEach(p => {
+            pTable.innerHTML += `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="${p.imageUrl}" width="54" height="54" class="rounded-3 border" style="object-fit:cover">
+                            <div>
+                                <div class="fw-bold">${p.name}</div>
+                                <span class="badge bg-light text-dark border">${p.category}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="fw-semibold">${p.wholesalePrice ? "₹" + p.wholesalePrice : "<span class='text-muted'>Not Set</span>"}</td>
+                    <td>
+                        <button class="btn btn-sm rounded-pill px-3 ${p.showPrice ? 'btn-success' : 'btn-outline-secondary'}" onclick="togglePrice(${p.id})">
+                            <i class="bi ${p.showPrice ? 'bi-eye' : 'bi-eye-slash'} me-1"></i>${p.showPrice ? "Visible" : "Hidden"}
+                        </button>
+                    </td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="deleteProduct(${p.id})"><i class="bi bi-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        const iRes = await fetch("/api/inquiries/all");
+        const inquiries = await iRes.json();
+        document.getElementById("statTotalInquiries").innerText = inquiries.length;
+
+        const iTable = document.getElementById("inquiryTable");
+        iTable.innerHTML = "";
+        inquiries.forEach(i => {
+            iTable.innerHTML += `
+                <tr>
+                    <td>
+                        <div class="fw-bold">${i.user.name}</div>
+                        <small class="text-muted"><i class="bi bi-telephone me-1"></i>${i.user.phone} | ${i.user.email}</small>
+                    </td>
+                    <td><span class="badge bg-dark">${i.product.name}</span></td>
+                    <td class="small">${i.message || "Requested wholesale catalogue"}</td>
+                </tr>
+            `;
+        });
+    }
+
+    loadAdminData();
+</script>
+</body>
+</html>
